@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>JSON Products</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+  <h2>Filter by Category</h2>
+
+  <select id="categorySelect">
+    <option value="">-- Select Category --</option>
+  </select>
+  <button id="filterButton">Filter</button>
+
+  <div id="result"></div>
+
+  <script>
+    $.get("products.json", function(data) {
+      data.categories.forEach(function(category) {
+        $("#categorySelect").append("<option value='" + category + "'>" + category + "</option>");
+      });
+
+      $("#filterButton").click(function() {
+        let chosen = $("#categorySelect").val();
+        if (data.categories.includes(chosen)) {
+          document.getElementById("result").innerHTML = data.name;
+        } else {
+          document.getElementById("result").innerHTML = "No products found in this category.";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

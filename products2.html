@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <title> JSON Products </title>
+    </head>
+    <body>
+        <button id="loadButton">View Product</button>
+        <div id="result"></div>
+            <script>
+            $("#loadButton").click(function () {
+                $.get("products.json", function(data) {
+                    document.getElementById("result").innerHTML =
+                    "<h2>" + data.name + "</h2>" +
+                    data.description + "<br>" +
+                    "Price: " + data.price + "<br>"
+                    + "Categories: " + data.categories.join(", ");
+                });
+            });
+            </script>
+    </body>
+</html>

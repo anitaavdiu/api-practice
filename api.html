@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Star Wars API</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+  <h2>Star Wars API Example</h2>
+  <p>This page uses the <a href="https://swapi.dev/">Star Wars API (SWAPI)</a> to display information about a Star Wars character.</p>
+  <p>Pick a number and get a random character!</p>
+
+  <input id="pid" type="number" min="1" value="1">
+    <button id="loadBtn">Get Character</button>
+
+    <div id="result"></div>
+
+    <script>
+    $("#loadBtn").click(function () {
+        const id = $("#pid").val(); 
+        $.get("https://swapi.dev/api/people/" + id + "/", function (data) {
+        document.getElementById("result").innerHTML =
+            "<p><strong>Name:</strong> " + data.name + "</p>" +
+            "<p><strong>Height:</strong> " + data.height + "</p>" +
+            "<p><strong>Mass:</strong> " + data.mass + "</p>" +
+            "<p><strong>Hair Color:</strong> " + data.hair_color + "</p>" +
+            "<p><strong>Birth Year:</strong> " + data.birth_year + "</p>";
+        });
+    });
+    </script>
+
+
+  <h3>About this API</h3>
+  <p>
+    I used the <a href="https://swapi.dev/">Star Wars API (SWAPI)</a> because it’s free, returns data in JSON format, 
+    and can be accessed with a GET request. 
+    I found it through this <a href="https://www.reddit.com/r/dataengineering/comments/1epvzf9/free_apis_for_personal_projects/">reddit thread </a>. You can change the parameter in the URL 
+    (for example, /people/2/) to get info about different characters.
+  </p>
+  <p>
+    This API could be useful for apps or websites about / that include Star Wars trivia, characters, or film information.
+  </p>
+
+</body>
+</html>

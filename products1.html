@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>JSON Products</title>
+    </head>
+    <body>
+        <script>
+            const JSONproduct = `{
+            "name": "Vintage T-shirt",
+            "description": "Tie-die Grateful Dead T-shirt", 
+            "price": "$35", "categories": ["clothing", "vintage"]
+            }`;
+
+            const object = JSON.parse(JSONproduct);
+            const jsonString = JSON.stringify(object);
+            document.write(jsonString);
+        </script>
+    </body>
+</html>
